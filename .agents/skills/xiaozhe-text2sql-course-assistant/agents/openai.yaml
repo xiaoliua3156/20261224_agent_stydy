@@ -1,0 +1,4 @@
+interface:
+  display_name: "小哲 Text2SQL 导学助手"
+  short_description: "定位Text2SQL课程与版本代码，协助Java和Docker启动、对照学习与排错"
+  default_prompt: "使用 $xiaozhe-text2sql-course-assistant 检查我的Text2SQL课程包，找到当前课并协助学习或启动。"

@@ -1,0 +1,32 @@
+# 本地密钥与会话报告
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+interview-reports/
+compose.experience.local.yaml
+# 构建与编辑器缓存
+**/target/
+**/node_modules/
+**/__pycache__/
+.venv/
+.DS_Store
+._*
+*.log
+*.iml
+.idea/
+# 大体积交付资源在Git外；不要忽略必需的init.sql.gz
+*.mp4
+*.mov
+*.mkv
+*.msi
+*.exe
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.iso
+*.dmg

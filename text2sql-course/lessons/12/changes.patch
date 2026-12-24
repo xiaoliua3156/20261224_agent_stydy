@@ -1,0 +1,33 @@
+--- a/src/main/java/course/text2sql/SessionController.java
++++ b/src/main/java/course/text2sql/SessionController.java
+@@ -35,7 +35,7 @@
+         // 同一会话的检查与推进不可交错，否则两个旧卡片可能同时通过版本检查。
+         synchronized (locks[Math.floorMod(id.hashCode(), locks.length)]) {
+             Session session = workflow.get(id);
+-            if (!Set.of("confirm", "clarify").contains(session.stage)) {
++            if (session.revision != reply.revision() || !Set.of("confirm", "clarify").contains(session.stage)) {
+                 throw new ResponseStatusException(HttpStatus.CONFLICT);
+             }
+             switch (reply.action()) {
+@@ -56,6 +56,7 @@
+                 }
+                 default -> throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+             }
++            session.revision++;
+             workflow.resume(session);
+             return workflow.get(id);
+         }
+--- a/src/test/java/course/text2sql/StageTest.java
++++ b/src/test/java/course/text2sql/StageTest.java
+@@ -19,7 +19,10 @@
+         var api=new SessionController(new Workflow(fake,database));
+         var initial=api.create(Map.of("question","2026年9月支付金额按天统计"));
+         assertEquals("confirm",initial.stage); verifyNoInteractions(database);
+-        var done=api.respond(initial.id,new Reply(0,"confirm",null,null));
++        var revised=api.respond(initial.id,new Reply(0,"reply","2026年9月支付金额按天统计",null));
++        assertEquals(1,revised.revision);
++        assertThrows(org.springframework.web.server.ResponseStatusException.class,()->api.respond(initial.id,new Reply(0,"confirm",null,null)));
++        var done=api.respond(initial.id,new Reply(1,"confirm",null,null));
+         assertEquals("done",done.stage);
+         assertThrows(org.springframework.web.server.ResponseStatusException.class,()->api.respond(initial.id,new Reply(done.revision,"confirm",null,null)));
+         verify(database,times(1)).execute(any());

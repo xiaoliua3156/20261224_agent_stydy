@@ -1,0 +1,29 @@
+{
+  "release": "course-v1.1-no-model-review",
+  "frozen_at": "2026-11-03",
+  "scope": "业务Java、模型配置、提示词、计划Schema、语义注册表与依赖。网页和教案单独制作；不再开展效果迭代。",
+  "previous_freeze": "FREEZE-v1.0.json",
+  "authorized_change": "用户选择删除同模型复核；程序校验通过后直接人工确认。仅Workflow、QueryPlanner、Types与review-policy删除涉及业务。",
+  "files": {
+    "app/src/main/java/course/text2sql/AiConfiguration.java": "867732e8cf5fde27a5c7e6e17b9df87f6be2c8c2b3bb02d2c6751890e7b25da1",
+    "app/src/main/java/course/text2sql/Application.java": "fdc1899ae5e03cb0eaef6939576d4ef4ece5c27345ca46764fbe2d962ce59a69",
+    "app/src/main/java/course/text2sql/Catalog.java": "1a2172f05af52ce59065a34e66a04ac90265aaa6b922dbf744a7bdcb2a598656",
+    "app/src/main/java/course/text2sql/DateEvidence.java": "0bf157839e78d760b2477df00265c87635a08cf55f34015a278dd56205e77ea8",
+    "app/src/main/java/course/text2sql/HumanFeedbackNode.java": "1134770ce031544a6db1a70d5b01b6e8973f9e5e0710ce8f782cf0bf250fdf44",
+    "app/src/main/java/course/text2sql/Json.java": "c357c621b83d76dd9ca0e26f4b3d6f0ee2dccbcef02c89cde48b3bb4bc351bf0",
+    "app/src/main/java/course/text2sql/MeaningEvidence.java": "e3c1eadbc3d32c628df862b122293118858ad93a01e27819be8c5cce89db39df",
+    "app/src/main/java/course/text2sql/PlanContract.java": "acf2dec88d72372b4263d9bd6de8eb67b898c87b3e9f14d5ffc19dd28729387c",
+    "app/src/main/java/course/text2sql/QueryPlanner.java": "fdae92908d28bbb493ab6d4e068e453c74db20d4f958b71176a910cbd0b7716c",
+    "app/src/main/java/course/text2sql/QueryRules.java": "724efb5ec84e63894aab513124ebe584a8cadd4290a905793acba5812cd15eca",
+    "app/src/main/java/course/text2sql/ReadOnlyQueryExecutor.java": "7dc2913ae06ae01a55d1d7abb3614f43cd3eb8922b07b4eface8a016ace3c019",
+    "app/src/main/java/course/text2sql/SemanticSqlCompiler.java": "f001a9308cec248d9462176e4bfcb9e40657be938ed12788633f4ca208922bb7",
+    "app/src/main/java/course/text2sql/SessionController.java": "ab1c35aaf03344f7596edc453eb99051af9358f5c72360c103b44a7d602cf72a",
+    "app/src/main/java/course/text2sql/StateCodec.java": "a1bd6c5b5fc7a4880060b499b1345eb13a9bf8b3dbdc5bfabd357455d8436b55",
+    "app/src/main/java/course/text2sql/Types.java": "aef523692c39ea9fd8ae5092868efd4d9931f2a90fe270e23256aa812335cae6",
+    "app/src/main/java/course/text2sql/Workflow.java": "38e1b1ac4d99211ba7408d6774e16bb8285fd9791d6c901601d0778d5fc0be36",
+    "app/src/main/resources/decision-schema.json": "ee53a5b494f31b937cd6d04b5b1129757e2fc96f5527b4ee154fb35bd04cd9b1",
+    "app/src/main/resources/policy.txt": "cff9297f7f127efc5e788c4cfee01ada11708d8cd4109a3ccdec7c72a160dab5",
+    "app/src/main/resources/semantic-model.json": "5479866c0ac2a577549cec44e9377d9ebfddabe3c089a0ee030a3a5b50c75ed6",
+    "app/pom.xml": "65bc01905e6ab245fbf43226139e22b2b0c4691803d052b56086dcffb2a4d8a8"
+  }
+}

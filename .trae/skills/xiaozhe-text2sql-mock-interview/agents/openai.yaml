@@ -1,0 +1,4 @@
+interface:
+  display_name: "小哲 Text2SQL 模拟面试官"
+  short_description: "围绕问数项目逐题追问，面试后给出四维评分、薄弱点与对应课次复习路线"
+  default_prompt: "使用 $xiaozhe-text2sql-mock-interview 按社招1–3年标准开始一场5题模拟面试。"

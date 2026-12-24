@@ -1,0 +1,14 @@
+# Keep consistent LF line endings across macOS / Windows / Linux learners
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.jar binary
+*.gz binary
+*.zip binary

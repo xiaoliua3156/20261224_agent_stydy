@@ -1,0 +1,8 @@
+{
+  "kind": "教学模拟：固定计划对照，不是真实模型输出",
+  "question": "按品类列出支付金额",
+  "before": {"metric":"paid","start":null,"end":null,"dimension":"category","category":null,"end_inclusive":false},
+  "choice": {"start":"2026-09-01","end":"2026-10-01"},
+  "wrong_rewrite": {"metric":"paid","start":"2026-09-01","end":"2026-10-01","dimension":"none","category":null,"end_inclusive":false},
+  "expected_merge": {"metric":"paid","start":"2026-09-01","end":"2026-10-01","dimension":"category","category":null,"end_inclusive":false}
+}

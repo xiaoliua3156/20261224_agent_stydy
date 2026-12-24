@@ -1,0 +1,91 @@
+--- a/src/main/java/course/text2sql/AiConfiguration.java
++++ b/src/main/java/course/text2sql/AiConfiguration.java
+@@ -0,0 +1,22 @@
++package course.text2sql;
++
++import java.util.Map;
++import org.springframework.ai.chat.model.ChatModel;
++import org.springframework.ai.openai.*;
++import org.springframework.ai.openai.api.OpenAiApi;
++import org.springframework.context.annotation.*;
++import org.springframework.retry.support.RetryTemplate;
++
++@Configuration
++public class AiConfiguration {
++    @Bean
++    public ChatModel chatModel() {
++        var api = OpenAiApi.builder().baseUrl("https://api.siliconflow.cn")
++                .apiKey(System.getenv("SILICONFLOW_API_KEY")).build();
++        var options = OpenAiChatOptions.builder().model("deepseek-ai/DeepSeek-V4.1-Flash")
++                .temperature(0.0).maxTokens(1800).extraBody(Map.of("enable_thinking", false))
++                .internalToolExecutionEnabled(false).build();
++        return OpenAiChatModel.builder().openAiApi(api).defaultOptions(options)
++                .retryTemplate(RetryTemplate.builder().maxAttempts(1).fixedBackoff(1).build()).build();
++    }
++}
+--- a/src/main/java/course/text2sql/QueryPlanner.java
++++ b/src/main/java/course/text2sql/QueryPlanner.java
+@@ -0,0 +1,18 @@
++package course.text2sql;
++import org.springframework.ai.chat.model.ChatModel;
++import org.springframework.ai.chat.prompt.Prompt;
++import org.springframework.ai.converter.BeanOutputConverter;
++import org.springframework.stereotype.Component;
++import static course.text2sql.Types.*;
++@Component
++public class QueryPlanner {
++    private final ChatModel model;
++    public QueryPlanner(ChatModel model) { this.model = model; }
++    public Plan interpret(String question) {
++        var converter = new BeanOutputConverter<>(Plan.class);
++        String instruction = "把明确的支付金额按天问题转换成计划。metric=paid，dimension=day，"
++                + "category没有筛选时为JSON null。end_inclusive说明是否包含末日。仅生成计划，不执行。";
++        var response = model.call(new Prompt(instruction + "\n" + converter.getFormat() + "\n" + question));
++        return converter.convert(response.getResult().getOutput().getText());
++    }
++}
+--- a/src/main/java/course/text2sql/StageController.java
++++ b/src/main/java/course/text2sql/StageController.java
+@@ -1,7 +1,13 @@
+ package course.text2sql;
+ import java.util.Map;
+ import org.springframework.web.bind.annotation.*;
++import static course.text2sql.Types.*;
+ @RestController
+ public class StageController {
++    private final QueryPlanner planner;
++    public StageController(QueryPlanner planner) { this.planner = planner; }
+     @GetMapping("/health") public Map<String,String> health() { return Map.of("status","ok"); }
++    @PostMapping("/plan") public Plan plan(@RequestBody String question) throws Exception {
++        return planner.interpret(question);
++    }
+ }
+--- a/src/main/java/course/text2sql/Types.java
++++ b/src/main/java/course/text2sql/Types.java
+@@ -0,0 +1,5 @@
++package course.text2sql;
++public final class Types {
++    public record Plan(String metric, String start, String end, String dimension,
++                       String category, Boolean end_inclusive) {}
++}
+--- a/src/test/java/course/text2sql/StageTest.java
++++ b/src/test/java/course/text2sql/StageTest.java
+@@ -3,10 +3,17 @@
+ import static org.junit.jupiter.api.Assertions.*;
+ import static org.mockito.Mockito.*;
+ import java.util.*;
++import static course.text2sql.Types.*;
+ 
+ /** 固定响应的教学模拟，不调用模型API。 */
+ class StageTest {
+     @Test void stageBehavior() throws Exception {
+-        assertEquals("ok", new StageController().health().get("status"));
++        var model = mock(org.springframework.ai.chat.model.ChatModel.class);
++        var output = new org.springframework.ai.chat.model.ChatResponse(List.of(new org.springframework.ai.chat.model.Generation(
++                new org.springframework.ai.chat.messages.AssistantMessage("{\"metric\":\"paid\",\"start\":\"2026-09-01\",\"end\":\"2026-10-01\",\"dimension\":\"day\",\"category\":null,\"end_inclusive\":false}"))));
++        when(model.call(any(org.springframework.ai.chat.prompt.Prompt.class))).thenReturn(output);
++        var plan = new StageController(new QueryPlanner(model)).plan("2026年9月支付金额按天统计");
++        assertEquals("paid",plan.metric()); assertNull(plan.category());
++        verify(model).call(any(org.springframework.ai.chat.prompt.Prompt.class));
+     }
+ }
