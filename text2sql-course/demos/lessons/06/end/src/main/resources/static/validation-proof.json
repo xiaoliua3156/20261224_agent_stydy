@@ -1,0 +1,45 @@
+{
+  "model_ledger_id": 10,
+  "raw_model_output": {
+    "status": "query",
+    "reason": "用户明确要求2026年9月支付订单的实付金额减去这些订单全部已完成退款（含跨月），按支付日归属，并按品类分组；口径与net指标定义一致，日期为2026-09-01至2026-09-30。",
+    "missing_fields": [],
+    "plan": {
+      "metric": "net",
+      "start": "2026-09-01",
+      "end": "2026-09-30",
+      "dimension": "category",
+      "category": null,
+      "end_inclusive": true
+    },
+    "tables": [
+      "orders",
+      "refunds",
+      "order_items",
+      "products"
+    ],
+    "evidence": {
+      "metric": [
+        {
+          "message": 0,
+          "quote": "实付减这些订单全部已完成退款（含跨月）"
+        }
+      ],
+      "date": [
+        {
+          "message": 0,
+          "quote": "2026年9月支付的订单"
+        }
+      ],
+      "dimension": [
+        {
+          "message": 0,
+          "quote": "按品类统计"
+        }
+      ]
+    }
+  },
+  "exception": "不支持该指标或分组",
+  "http_status": 500,
+  "display": "模型给出的计划：\n{\n  \"metric\": \"net\",\n  \"start\": \"2026-09-01\",\n  \"end\": \"2026-09-30\",\n  \"dimension\": \"category\",\n  \"category\": null,\n  \"end_inclusive\": true\n}\n\n程序校验：IllegalArgumentException\n不支持该指标或分组\n\n本课未进入查询执行阶段。"
+}

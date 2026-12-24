@@ -1,0 +1,219 @@
+[
+  {
+    "lesson": "01",
+    "title": "成品体验与运行环境",
+    "start_version": "V00",
+    "end_version": "V01",
+    "capability": "启动页与服务入口",
+    "changed_files": [
+      "src/main/resources/static/index.html"
+    ],
+    "kind": "cumulative-runnable"
+  },
+  {
+    "lesson": "02",
+    "title": "读懂电商数据与统计粒度",
+    "start_version": "V01",
+    "end_version": "V02",
+    "capability": "独立支付金额参考SQL",
+    "changed_files": [
+      "explore.sql"
+    ],
+    "kind": "cumulative-runnable"
+  },
+  {
+    "lesson": "03",
+    "title": "接入ChatModel与结构化输出",
+    "start_version": "V02",
+    "end_version": "V03",
+    "capability": "ChatModel生成类型化Plan，仅预览",
+    "changed_files": [
+      "src/main/java/course/text2sql/AiConfiguration.java",
+      "src/main/java/course/text2sql/QueryPlanner.java",
+      "src/main/java/course/text2sql/StageController.java",
+      "src/main/java/course/text2sql/Types.java",
+      "src/test/java/course/text2sql/StageTest.java"
+    ],
+    "kind": "cumulative-runnable"
+  },
+  {
+    "lesson": "04",
+    "title": "ReactAgent与业务目录工具",
+    "start_version": "V03",
+    "end_version": "V04",
+    "capability": "ReactAgent读取简单目录，生成Decision",
+    "changed_files": [
+      "src/main/java/course/text2sql/Catalog.java",
+      "src/main/java/course/text2sql/Json.java",
+      "src/main/java/course/text2sql/QueryPlanner.java",
+      "src/main/java/course/text2sql/StageController.java",
+      "src/main/java/course/text2sql/Types.java",
+      "src/main/resources/decision-schema.json",
+      "src/main/resources/policy.txt",
+      "src/test/java/course/text2sql/StageTest.java"
+    ],
+    "kind": "cumulative-runnable"
+  },
+  {
+    "lesson": "05",
+    "title": "建立业务语义注册表",
+    "start_version": "V04",
+    "end_version": "V05",
+    "capability": "指标注册表统一目录定义",
+    "changed_files": [
+      "src/main/java/course/text2sql/Catalog.java",
+      "src/main/resources/semantic-model.json"
+    ],
+    "kind": "cumulative-runnable"
+  },
+  {
+    "lesson": "06",
+    "title": "类型化计划与日期边界",
+    "start_version": "V05",
+    "end_version": "V06",
+    "capability": "计划能力校验与日期规范化",
+    "changed_files": [
+      "src/main/java/course/text2sql/PlanContract.java",
+      "src/main/java/course/text2sql/StageController.java",
+      "src/test/java/course/text2sql/StageTest.java"
+    ],
+    "kind": "cumulative-runnable"
+  },
+  {
+    "lesson": "07",
+    "title": "口径依据与强制澄清",
+    "start_version": "V06",
+    "end_version": "V07",
+    "capability": "歧义口径与日期依据门控",
+    "changed_files": [
+      "src/main/java/course/text2sql/DateEvidence.java",
+      "src/main/java/course/text2sql/MeaningEvidence.java",
+      "src/main/java/course/text2sql/QueryRules.java",
+      "src/main/java/course/text2sql/StageController.java",
+      "src/test/java/course/text2sql/StageTest.java"
+    ],
+    "kind": "cumulative-runnable"
+  },
+  {
+    "lesson": "08",
+    "title": "编译参数化SQL与聚合修复",
+    "start_version": "V07",
+    "end_version": "V08",
+    "capability": "参数化SQL编译与退款预聚合",
+    "changed_files": [
+      "src/main/java/course/text2sql/SemanticSqlCompiler.java",
+      "src/main/java/course/text2sql/StageController.java",
+      "src/test/java/course/text2sql/DatabaseLessonTest.java",
+      "src/test/java/course/text2sql/StageTest.java"
+    ],
+    "kind": "cumulative-runnable"
+  },
+  {
+    "lesson": "09",
+    "title": "只读执行与结果边界",
+    "start_version": "V08",
+    "end_version": "V09",
+    "capability": "显式批准后的只读查询组件",
+    "changed_files": [
+      "src/main/java/course/text2sql/ReadOnlyQueryExecutor.java",
+      "src/main/java/course/text2sql/StageController.java",
+      "src/main/resources/application.properties",
+      "src/test/java/course/text2sql/StageTest.java"
+    ],
+    "kind": "cumulative-runnable"
+  },
+  {
+    "lesson": "10",
+    "title": "用Graph串起问数流程",
+    "start_version": "V09",
+    "end_version": "V10",
+    "capability": "StateGraph与内存检查点；程序校验后人工确认；无同模型复核",
+    "changed_files": [
+      "src/main/java/course/text2sql/HumanFeedbackNode.java",
+      "src/main/java/course/text2sql/QueryPlanner.java",
+      "src/main/java/course/text2sql/SessionController.java",
+      "src/main/java/course/text2sql/StageController.java",
+      "src/main/java/course/text2sql/StateCodec.java",
+      "src/main/java/course/text2sql/Types.java",
+      "src/main/java/course/text2sql/Workflow.java",
+      "src/test/java/course/text2sql/StageTest.java"
+    ],
+    "kind": "cumulative-runnable"
+  },
+  {
+    "lesson": "11",
+    "title": "选项式澄清与条件保留",
+    "start_version": "V10",
+    "end_version": "V11",
+    "capability": "点选澄清且保留已有条件",
+    "changed_files": [
+      "src/main/java/course/text2sql/QueryRules.java",
+      "src/main/java/course/text2sql/SessionController.java",
+      "src/test/java/course/text2sql/StageTest.java"
+    ],
+    "kind": "cumulative-runnable"
+  },
+  {
+    "lesson": "12",
+    "title": "确认版本与旧卡失效",
+    "start_version": "V11",
+    "end_version": "V12",
+    "capability": "revision拒绝旧确认卡",
+    "changed_files": [
+      "src/main/java/course/text2sql/SessionController.java",
+      "src/test/java/course/text2sql/StageTest.java"
+    ],
+    "kind": "cumulative-runnable"
+  },
+  {
+    "lesson": "13",
+    "title": "Redis检查点与恢复",
+    "start_version": "V12",
+    "end_version": "V13",
+    "capability": "Redis持久化；后端与冻结版一致",
+    "changed_files": [
+      "src/main/java/course/text2sql/AiConfiguration.java",
+      "src/main/java/course/text2sql/Workflow.java",
+      "src/test/java/course/text2sql/CourseTest.java",
+      "src/test/java/course/text2sql/StageTest.java",
+      "src/test/java/course/text2sql/WorkflowTest.java"
+    ],
+    "kind": "cumulative-runnable"
+  },
+  {
+    "lesson": "14",
+    "title": "网页输入与人工确认",
+    "start_version": "V13",
+    "end_version": "V14",
+    "capability": "输入、澄清、确认与完成提示；尚无结果表及CSV",
+    "changed_files": [
+      "src/main/resources/static/app.js",
+      "src/main/resources/static/index.html",
+      "src/main/resources/static/style.css"
+    ],
+    "kind": "cumulative-runnable"
+  },
+  {
+    "lesson": "15",
+    "title": "结果展示与CSV交付",
+    "start_version": "V14",
+    "end_version": "V15",
+    "capability": "完整问数网页、结果表与CSV",
+    "changed_files": [
+      "src/main/resources/static/app.js",
+      "src/main/resources/static/index.html"
+    ],
+    "kind": "cumulative-runnable"
+  },
+  {
+    "lesson": "16",
+    "title": "Docker交付与结课验收",
+    "start_version": "V15",
+    "end_version": "V16",
+    "capability": "交付清单与结课验收（沿用V15代码）",
+    "changed_files": [
+      "交付检查.md"
+    ],
+    "kind": "cumulative-runnable"
+  }
+]

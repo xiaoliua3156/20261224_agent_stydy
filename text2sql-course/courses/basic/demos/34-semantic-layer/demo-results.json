@@ -1,0 +1,64 @@
+{
+  "worker": "Worker2",
+  "java": "17",
+  "model_calls": 0,
+  "cases": [
+    {
+      "case": "september",
+      "args": [],
+      "exit_code": 0,
+      "passed": true,
+      "output": "SELECT DATE(paid_at) AS day, SUM(paid_cents) AS value FROM orders WHERE status='paid' AND paid_at>=? AND paid_at<? GROUP BY DATE(paid_at) ORDER BY day\n[2026-09-01, 2026-10-01]\n"
+    },
+    {
+      "case": "october",
+      "args": [
+        "paid",
+        "day",
+        "2026-10-01",
+        "2026-11-01"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "output": "SELECT DATE(paid_at) AS day, SUM(paid_cents) AS value FROM orders WHERE status='paid' AND paid_at>=? AND paid_at<? GROUP BY DATE(paid_at) ORDER BY day\n[2026-10-01, 2026-11-01]\n"
+    },
+    {
+      "case": "unsupported_dimension",
+      "args": [
+        "paid",
+        "category",
+        "2026-09-01",
+        "2026-10-01"
+      ],
+      "exit_code": 1,
+      "passed": true,
+      "output": "Exception in thread \"main\" java.lang.IllegalArgumentException: only day dimension is supported\n\tat SemanticLayerDemo.compile(SemanticLayerDemo.java:18)\n\tat SemanticLayerDemo.main(SemanticLayerDemo.java:40)\n"
+    },
+    {
+      "case": "unsupported_metric",
+      "args": [
+        "unknown",
+        "day",
+        "2026-09-01",
+        "2026-10-01"
+      ],
+      "exit_code": 1,
+      "passed": true,
+      "output": "Exception in thread \"main\" java.lang.IllegalArgumentException: unsupported metric\n\tat SemanticLayerDemo.compile(SemanticLayerDemo.java:16)\n\tat SemanticLayerDemo.main(SemanticLayerDemo.java:40)\n"
+    },
+    {
+      "case": "invalid_range",
+      "args": [
+        "paid",
+        "day",
+        "2026-10-01",
+        "2026-09-01"
+      ],
+      "exit_code": 1,
+      "passed": true,
+      "output": "Exception in thread \"main\" java.lang.IllegalArgumentException: start must be before end\n\tat SemanticLayerDemo.compile(SemanticLayerDemo.java:21)\n\tat SemanticLayerDemo.main(SemanticLayerDemo.java:40)\n"
+    }
+  ],
+  "same_sql_for_two_periods": true,
+  "source_sha256": "89c06253df86bb4be23cc5aed7b11bfcf0f9f5d8f9d55f5c4b9d95a410c49fda"
+}

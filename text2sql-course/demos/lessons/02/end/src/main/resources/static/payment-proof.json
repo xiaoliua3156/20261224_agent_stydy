@@ -1,0 +1,5 @@
+{
+  "before": 20000,
+  "after": 10000,
+  "sql": "WITH sample_orders AS (SELECT 1 id,10000 paid_cents),\nsample_items AS (SELECT 1 id,1 order_id UNION ALL SELECT 2,1)\nSELECT SUM(o.paid_cents) value\nFROM sample_orders o JOIN sample_items i ON i.order_id=o.id;\n\nWITH sample_orders AS (SELECT 1 id,10000 paid_cents)\nSELECT SUM(paid_cents) value FROM sample_orders;"
+}

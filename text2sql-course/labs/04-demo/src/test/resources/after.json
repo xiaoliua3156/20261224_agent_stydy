@@ -1,0 +1,36 @@
+{
+  "status": "query",
+  "reason": "教学模拟：使用目录中的支付金额定义",
+  "missing_fields": [],
+  "plan": {
+    "metric": "paid",
+    "start": "2026-09-01",
+    "end": "2026-09-30",
+    "dimension": "day",
+    "category": null,
+    "end_inclusive": true
+  },
+  "tables": [
+    "orders"
+  ],
+  "evidence": {
+    "metric": [
+      {
+        "message": 0,
+        "quote": "支付成功订单实付金额"
+      }
+    ],
+    "date": [
+      {
+        "message": 0,
+        "quote": "2026年9月1日至9月30日"
+      }
+    ],
+    "dimension": [
+      {
+        "message": 0,
+        "quote": "按天"
+      }
+    ]
+  }
+}

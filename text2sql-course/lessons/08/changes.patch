@@ -1,0 +1,84 @@
+--- a/src/main/java/course/text2sql/SemanticSqlCompiler.java
++++ b/src/main/java/course/text2sql/SemanticSqlCompiler.java
+@@ -0,0 +1,33 @@
++package course.text2sql;
++
++import java.util.*;
++import static course.text2sql.Types.*;
++
++/** 指标表达式由目录定义，用户值始终作为参数绑定。 */
++public final class SemanticSqlCompiler {
++    public static Sql compile(Plan plan) {
++        PlanContract.validate(plan);
++        var metric = Catalog.DATA.metrics().get(plan.metric());
++        String source = metric.source(), value = metric.expression();
++        List<Object> params = new ArrayList<>(List.of(plan.start(), plan.end()));
++        boolean category = plan.category() != null || plan.dimension().equals("category");
++        if (category) {
++            source += metric.categoryJoin();
++            value = metric.categoryExpression();
++        }
++        String group = switch (plan.dimension()) {
++            case "day" -> "DATE_FORMAT(" + metric.timeColumn() + ",'%Y-%m-%d')";
++            case "month" -> "DATE_FORMAT(" + metric.timeColumn() + ",'%Y-%m')";
++            case "category" -> "p.category";
++            default -> null;
++        };
++        String where = metric.condition() + " AND " + metric.timeColumn() + ">=? AND " + metric.timeColumn() + "<?";
++        if (plan.category() != null) {
++            where += " AND p.category=?";
++            params.add(plan.category());
++        }
++        String select = group == null ? "" : group + " AS dimension,";
++        String grouping = group == null ? "" : " GROUP BY dimension ORDER BY dimension";
++        return new Sql("SELECT " + select + value + " AS value FROM " + source + " WHERE " + where + grouping + " LIMIT 1001", params);
++    }
++}
+--- a/src/main/java/course/text2sql/StageController.java
++++ b/src/main/java/course/text2sql/StageController.java
+@@ -14,4 +14,7 @@
+         QueryRules.check(session);
+         return session;
+     }
++    @PostMapping("/compile") public Sql compile(@RequestBody Plan plan) {
++        return SemanticSqlCompiler.compile(PlanContract.normalize(plan));
++    }
+ }
+--- a/src/test/java/course/text2sql/DatabaseLessonTest.java
++++ b/src/test/java/course/text2sql/DatabaseLessonTest.java
+@@ -0,0 +1,23 @@
++package course.text2sql;
++
++import java.sql.*;
++import java.nio.file.*;
++import org.junit.jupiter.api.Test;
++import static org.junit.jupiter.api.Assertions.*;
++
++class DatabaseLessonTest {
++    @Test void aggregationRepairAndReadOnlyAccount() throws Exception {
++        try(var connection=DriverManager.getConnection("jdbc:mysql://db:3306/text2sql_course?useSSL=false&allowPublicKeyRetrieval=true","course_reader","demo-readonly-local")) {
++            for(String version:new String[]{"before","after"}) {
++                String sql=Files.readString(Path.of(System.getProperty("course.root",".."),"labs/01-refund/"+version+".sql"));
++                try(var st=connection.createStatement();var rs=st.executeQuery(sql)) {
++                    assertTrue(rs.next());assertEquals(version.equals("before")?17000:7000,rs.getInt(1));
++                }
++            }
++            try(var st=connection.createStatement()) {
++                SQLException denied=assertThrows(SQLException.class,()->st.executeUpdate("UPDATE orders SET paid_cents=paid_cents WHERE id=-1"));
++                assertEquals(1142,denied.getErrorCode());
++            }
++        }
++    }
++}
+--- a/src/test/java/course/text2sql/StageTest.java
++++ b/src/test/java/course/text2sql/StageTest.java
+@@ -28,6 +28,9 @@
+             "metric",List.of(new Evidence(0,"销售额")),"date",List.of(new Evidence(0,"2026年9月")),"dimension",List.of(new Evidence(0,"按天"))));
+         QueryRules.check(session); assertEquals("clarify",session.stage);
+         assertTrue(session.decision.missing_fields().contains("metric"));
++        var sql=api.compile(plan);
++        assertTrue(sql.text().contains("?")); assertFalse(sql.text().contains("2026-09-01"));
++        assertEquals(List.of("2026-09-01","2026-10-01"),sql.params());
+ 
+     }
+ }
