@@ -1,3 +1,0 @@
-{
-  "display": "账号：course_reader\nSELECT：可读取订单数据\n\nUPDATE orders\nSET paid_cents=paid_cents\nWHERE id=1;\n\nERROR 1142 (42000) at line 1: UPDATE command denied to user 'course_reader'@'localhost' for table 'orders'"
-}
