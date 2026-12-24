@@ -32,7 +32,5 @@ playwright-report/
 coverage/
 
 .workbuddy
-.agents/
-.trae/
-.workbuddy/
+
 ecommerce-backend/docker/m2-cache.tar.gz
